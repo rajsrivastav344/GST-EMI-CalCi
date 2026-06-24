@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0F1117;
+    color: #E8EAF6;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .calc-input {
+    @apply w-full bg-slate border border-border rounded-xl px-4 py-3 text-text font-mono text-sm 
+           placeholder-text-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent 
+           transition-all duration-200;
+  }
+
+  .result-row {
+    @apply flex items-center justify-between py-3 border-b border-border last:border-0;
+  }
+
+  .result-label {
+    @apply text-text-muted text-sm font-medium;
+  }
+
+  .result-value {
+    @apply font-mono font-semibold text-text text-sm;
+  }
+
+  .tab-btn {
+    @apply flex-1 py-3 px-4 text-sm font-semibold rounded-xl transition-all duration-200;
+  }
+
+  .tab-active {
+    @apply bg-accent text-white shadow-glow;
+  }
+
+  .tab-inactive {
+    @apply text-text-muted hover:text-text hover:bg-muted;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #6C63FF 0%, #8B85FF 50%, #F5A623 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
